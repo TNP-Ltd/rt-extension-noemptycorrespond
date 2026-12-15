@@ -1,5 +1,5 @@
 ---
-abstract: "Prevent empty reciepent lists when replying to tickets."
+abstract: 'RT-Extension-NoEmptyCorrespond Extension'
 author:
   - 'The Networking People (NorthWest) Limited.'
 build_requires:
@@ -8,8 +8,8 @@ configure_requires:
   ExtUtils::MakeMaker: 6.59
 distribution_type: module
 dynamic_config: 1
-generated_by: 'Module::Install version 1.16'
-license: gpl
+generated_by: 'Module::Install version 1.21'
+license: unknown
 meta-spec:
   url: http://module-build.sourceforge.net/META-spec-v1.4.html
   version: 1.4
@@ -19,11 +19,10 @@ no_index:
     - html
     - inc
 requires:
-  perl: 5.8.3
+  perl: 5.10.1
 resources:
-  license: https://opensource.org/licenses/MIT
   repository: https://github.com/TNP-Ltd/rt-extension-noemptycorrespond
-version: '1.04'
-x_module_install_rtx_version: '0.38'
-x_requires_rt: 4.4.0
-x_rt_too_new: 5.2.0
+version: '2.00'
+x_module_install_rtx_version: '0.44'
+x_requires_rt: 5.0.0
+x_rt_too_new: 6.2.0

@@ -4,7 +4,7 @@ use warnings;
 
 package RT::Extension::NoEmptyCorrespond;
 
-our $VERSION = '1.03';
+our $VERSION = '2.00';
 
 =head1 NAME
 
@@ -25,14 +25,14 @@ RT::Extension::NoEmptyCorrespond
 
 May need root permissions
 
-=item Edit your F</opt/rt4/etc/RT_SiteConfig.pm>
+=item Edit your F</opt/rt6/etc/RT_SiteConfig.pm>
 
     Plugin('RT::Extension::NoEmptyCorrespond');
 
 
 =item Clear your mason cache
 
-    rm -rf /opt/rt4/var/mason_data/obj
+    rm -rf /opt/rt6/var/mason_data/obj
 
 =item Restart your webserver
 

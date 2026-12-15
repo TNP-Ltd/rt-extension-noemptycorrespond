@@ -1,0 +1,21 @@
+<%ARGS>
+$Ticket
+$ARGSRef
+$Actions
+</%ARGS>
+<%INIT>
+return unless $ARGSRef->{'InlineAddMessage'} && ( $ARGSRef->{'UpdateType'} // '' ) eq 'response';
+
+# TxnSendMailTo only holds the recipients left checked, so any address counts.
+return if grep { /\S/ } map { split /\s*,\s*/ } grep { defined } map { ref $_ ? @$_ : $_ } @$ARGSRef{qw(TxnSendMailTo UpdateCc)};
+
+push @$Actions, "Reply to ticket chosen, but no recipients have been selected. Please choose a reciepient of your update.";
+$r->headers_out->{'HX-Trigger'} = JSON(
+    {
+        actionsChanged   => { messages => $Actions, isWarning => 1 },
+        validationFailed => [],
+    },
+    ascii => 1,
+);
+Abort( loc("Validation error"), Code => HTTP::Status::HTTP_UNPROCESSABLE_CONTENT );
+</%INIT>
